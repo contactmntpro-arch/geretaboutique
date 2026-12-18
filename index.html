@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GèreTaBoutique</title>
+<meta name="theme-color" content="#0f7a4d">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="GèreTaBoutique">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='110' fill='%230f7a4d'/%3E%3Ctext x='256' y='335' font-size='220' font-family='Arial' font-weight='900' fill='white' text-anchor='middle'%3EGB%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='110' fill='%230f7a4d'/%3E%3Ctext x='256' y='335' font-size='220' font-family='Arial' font-weight='900' fill='white' text-anchor='middle'%3EGB%3C/text%3E%3C/svg%3E">
+<link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22G%C3%A8reTaBoutique%22%2C%22short_name%22%3A%22G%C3%A8reTaBoutique%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23ffffff%22%2C%22theme_color%22%3A%22%230f7a4d%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%2520viewBox%3D%270%25200%2520512%2520512%27%253E%253Crect%2520width%3D%27512%27%2520height%3D%27512%27%2520rx%3D%27110%27%2520fill%3D%27%25230f7a4d%27%2F%253E%253Ctext%2520x%3D%27256%27%2520y%3D%27335%27%2520font-size%3D%27220%27%2520font-family%3D%27Arial%27%2520font-weight%3D%27900%27%2520fill%3D%27white%27%2520text-anchor%3D%27middle%27%253EGB%253C%2Ftext%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22512x512%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%2C%22purpose%22%3A%22any%20maskable%22%7D%5D%7D">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#f2f4f3;color:#111}
+header{background:#0f7a4d;color:#fff;padding:14px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:10}
+.logo{width:48px;height:48px;background:#fff;color:#0f7a4d;border-radius:14px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:22px}
+header h1{font-size:19px;margin:0}header p{font-size:12px;margin:2px 0 0;opacity:.9}
+.wrap{padding:12px;max-width:900px;margin:auto}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card{background:#fff;border-radius:14px;padding:13px;box-shadow:0 1px 4px #0001}
+.card small{color:#666}.card b{font-size:21px;display:block;margin-top:4px}
+.green{color:#0f7a4d}.red{color:#c0392b}.orange{color:#e67e22}
+.tabs{display:flex;gap:8px;overflow:auto;padding:10px 0}
+.tabs button{border:0;background:#ddd;padding:10px 14px;border-radius:20px;font-weight:700;white-space:nowrap}
+.tabs button.on{background:#0f7a4d;color:#fff}
+.box{background:#fff;border-radius:14px;padding:14px;margin-bottom:12px}
+input,select{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;margin:6px 0;font-size:15px}
+button{cursor:pointer} .btn{background:#0f7a4d;color:#fff;border:0;padding:12px;border-radius:10px;width:100%;font-weight:800;font-size:15px}
+.btn2{background:#111;color:#fff;border:0;padding:10px 12px;border-radius:10px;font-weight:700}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #eee}
+.row:last-child{border:0}.small{font-size:13px;color:#555}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<header><div class="logo">GB</div><div><h1>GèreTaBoutique</h1><p>Ta boutique, bien gérée</p></div></header>
+<div class="wrap">
+<div class="cards">
+<div class="card"><small>Ventes du jour</small><b class="green" id="vJour">0 FC</b></div>
+<div class="card"><small>Bénéfice Net</small><b class="green" id="benef">0 FC</b></div>
+<div class="card"><small>Clients qui doivent</small><b class="red" id="dette">0 FC</b></div>
+<div class="card"><small>Banque / Caisse</small><b id="banque">0 FC</b></div>
+</div>
+<div class="tabs">
+<button class="on" onclick="show('vente',this)">Ventes</button>
+<button onclick="show('stock',this)">Stock</button>
+<button onclick="show('clients',this)">Clients</button>
+<button onclick="show('dep',this)">Dépenses</button>
+<button onclick="show('four',this)">Fournisseurs</button>
+<button onclick="show('patron',this)">Patron</button>
+</div>
+<div id="vente" class="box">
+<h3>🧾 Nouvelle Vente</h3>
+<select id="prod"></select>
+<input id="qte" type="number" value="1" min="1">
+<select id="pay"><option value="cash">Payé Cash</option><option value="credit">Crédit - Client doit</option></select>
+<input id="cli" placeholder="Nom du client (si crédit)">
+<button class="btn" onclick="vendre()">✅ Valider la vente</button>
+<h3>Dernières ventes</h3><div id="listeV"></div>
+</div>
+<div id="stock" class="box hidden">
+<h3>📦 Stock</h3>
+<input id="nomP" placeholder="Nom du produit">
+<input id="prixA" type="number" placeholder="Prix d'achat">
+<input id="prixV" type="number" placeholder="Prix de vente">
+<input id="qteS" type="number" placeholder="Quantité">
+<button class="btn" onclick="addProd()">➕ Ajouter au stock</button>
+<div id="listeS"></div>
+</div>
+<div id="clients" class="box hidden">
+<h3>👥 Clients qui doivent</h3><div id="listeC"></div>
+</div>
+<div id="dep" class="box hidden">
+<h3>💸 Dépenses</h3>
+<input id="libD" placeholder="Ex: Transport, Loyer, Électricité">
+<input id="montD" type="number" placeholder="Montant FC">
+<button class="btn" onclick="addDep()">Ajouter dépense</button>
+<div id="listeD"></div>
+</div>
+<div id="four" class="box hidden">
+<h3>🚚 Fournisseurs</h3>
+<input id="nomF" placeholder="Nom fournisseur">
+<input id="telF" placeholder="Téléphone">
+<button class="btn" onclick="addF()">Ajouter fournisseur</button>
+<div id="listeF"></div>
+</div>
+<div id="patron" class="box hidden">
+<h3>🔐 Espace Patron</h3>
+<div id="lock"><input id="code" type="password" placeholder="Code Patron"><button class="btn" onclick="unlock()">Déverrouiller</button><p class="small">Code : 2027</p></div>
+<div id="unlockDiv" class="hidden">
+<p><b>Total ventes :</b> <span id="totV">0</span> FC</p>
+<p><b>Total dépenses :</b> <span id="totD">0</span> FC</p>
+<p><b>Stock valeur achat :</b> <span id="totS">0</span> FC</p>
+<button class="btn2" onclick="exporter()">📤 Exporter / Sauvegarder</button>
+<button class="btn2" style="background:#c0392b;margin-top:8px" onclick="raz()">🗑️ Tout effacer</button>
+</div>
+</div>
+</div>
+<script>
+let D=JSON.parse(localStorage.getItem('gb')||'{"p":[],"v":[],"d":[],"f":[],"c":[]}');
+function save(){localStorage.setItem('gb',JSON.stringify(D));render();}
+function show(id,b){document.querySelectorAll('.box').forEach(x=>x.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');}
+function addProd(){if(!nomP.value||!prixV.value)return alert('Remplis nom et prix');D.p.push({n:nomP.value,pa:+prixA.value||0,pv:+prixV.value,q:+qteS.value||0});nomP.value=prixA.value=prixV.value=qteS.value='';save();}
+function vendre(){let i=prod.selectedIndex;if(i<0)return alert('Ajoute d’abord un produit en Stock');let p=D.p[i],q=+qte.value||1;if(p.q<q)return alert('Stock insuffisant');p.q-=q;let tot=p.pv*q;let e={n:p.n,q,tot,date:new Date().toLocaleString('fr-FR'),pay:pay.value,cli:cli.value||'Client'};D.v.unshift(e);if(pay.value=='credit'){let c=D.c.find(x=>x.n==e.cli);if(c)c.m+=tot;else D.c.push({n:e.cli,m:tot});}cli.value='';save();}
+function addDep(){if(!libD.value||!montD.value)return;D.d.unshift({l:libD.value,m:+montD.value});libD.value=montD.value='';save();}
+function addF(){if(!nomF.value)return;D.f.push({n:nomF.value,t:telF.value});nomF.value=telF.value='';save();}
+function payerDette(n){let m=+prompt('Montant payé FC ?');if(!m)return;let c=D.c.find(x=>x.n==n);c.m-=m;if(c.m<=0)D.c=D.c.filter(x=>x.n!=n);save();}
+function unlock(){if(code.value=='2027'){lock.classList.add('hidden');unlockDiv.classList.remove('hidden');}else alert('Code faux');}
+function raz(){if(confirm('Effacer TOUT ?')){D={p:[],v:[],d:[],f:[],c:[]};save();}}
+function exporter(){let t='GERETABOUTIQUE\n\nVENTES:\n'+D.v.map(x=>x.date+' - '+x.n+' x'+x.q+' = '+x.tot+' FC ('+x.pay+')').join('\n')+'\n\nDETTES:\n'+D.c.map(x=>x.n+' doit '+x.m+' FC').join('\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/plain'}));a.download='geretaboutique.txt';a.click();}
+function render(){
+let auj=new Date().toLocaleDateString('fr-FR');
+let vj=D.v.filter(x=>x.date.includes(auj)).reduce((a,x)=>a+x.tot,0);
+let totV=D.v.reduce((a,x)=>a+x.tot,0);
+let totD=D.d.reduce((a,x)=>a+x.m,0);
+let coutV=D.v.reduce((a,x)=>{let p=D.p.find(y=>y.n==x.n);return a+(p?p.pa*x.q:0)},0);
+vJour.textContent=vj.toLocaleString()+' FC';
+benef.textContent=(totV-coutV-totD).toLocaleString()+' FC';
+dette.textContent=D.c.reduce((a,x)=>a+x.m,0).toLocaleString()+' FC';
+banque.textContent=(totV-totD).toLocaleString()+' FC';
+totV.textContent=totV.toLocaleString();totD.textContent=totD.toLocaleString();totS.textContent=D.p.reduce((a,x)=>a+x.pa*x.q,0).toLocaleString();
+prod.innerHTML=D.p.map(p=>'<option>'+p.n+' - '+p.pv.toLocaleString()+' FC (stock: '+p.q+')</option>').join('')||'<option>Aucun produit</option>';
+listeV.innerHTML=D.v.slice(0,10).map(x=>'<div class="row"><div><b>'+x.n+' x'+x.q+'</b><div class="small">'+x.date+' - '+x.cli+'</div></div><b>'+x.tot.toLocaleString()+' FC</b></div>').join('')||'Aucune vente';
+listeS.innerHTML=D.p.map((p,i)=>'<div class="row"><div><b>'+p.n+'</b><div class="small">Achat '+p.pa.toLocaleString()+' / Vente '+p.pv.toLocaleString()+' - Stock: '+p.q+'</div></div><button class="btn2" onclick="D.p.splice('+i+',1);save()">X</button></div>').join('')||'Aucun produit';
+listeC.innerHTML=D.c.map(c=>'<div class="row"><div><b>'+c.n+'</b><div class="small">Doit '+c.m.toLocaleString()+' FC</div></div><button class="btn2" onclick="payerDette(\''+c.n+'\')">Payé</button></div>').join('')||'Aucune dette';
+listeD.innerHTML=D.d.map(x=>'<div class="row"><b>'+x.l+'</b><b class="red">-'+x.m.toLocaleString()+' FC</b></div>').join('')||'Aucune dépense';
+listeF.innerHTML=D.f.map(f=>'<div class="row"><div><b>'+f.n+'</b><div class="small">'+f.t+'</div></div></div>').join('')||'Aucun fournisseur';
+}
+render();
+</script>
+</body>
+</html>
