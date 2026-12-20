@@ -2,19 +2,22 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GèreTaBoutique - V1.1</title>
+<title>GèreTaBoutique - V1.2</title>
 <style>
 body{font-family:Arial;margin:0;background:#f2f2f2;padding:15px}
 .box{max-width:500px;background:#fff;margin:auto;padding:20px;border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,.1)}
 h1{color:#0a7a42;text-align:center;font-size:22px} h2{color:#0a7a42;font-size:18px}
 input,select{width:100%;padding:12px;margin-top:6px;border:1px solid #ccc;border-radius:8px;font-size:16px;box-sizing:border-box}
 button{width:100%;padding:14px;background:#0a7a42;color:#fff;border:none;border-radius:8px;font-size:16px;font-weight:bold;margin-top:12px;cursor:pointer}
-button.sec{background:#333} button.orange{background:#e67e22} button.red{background:#c0392b}
+button.sec{background:#333} button.orange{background:#e67e22} button.red{background:#c0392b} button.blue{background:#2471a3}
 .card{background:#eafaf0;padding:12px;border-radius:8px;margin-top:10px}
 .regles{background:#f8f8f8;padding:12px;border-radius:8px;font-size:13px;line-height:1.6;margin-top:12px}
 .msg{color:red;text-align:center;margin-top:8px} .ok{color:green;text-align:center;margin-top:8px}
 table{width:100%;border-collapse:collapse;font-size:13px} td,th{border:1px solid #ddd;padding:6px;text-align:left}
 .hidden{display:none}
+.prix{border:2px solid #0a7a42;border-radius:10px;padding:12px;margin-top:10px;text-align:center}
+.prix.pop{background:#eafaf0;border-color:#e67e22}
+.aideBtn{position:fixed;bottom:18px;right:18px;width:60px;height:60px;border-radius:50%;background:#25D366;font-size:26px;z-index:99;box-shadow:0 3px 10px rgba(0,0,0,.3)}
 </style>
 </head>
 <body>
@@ -31,8 +34,20 @@ table{width:100%;border-collapse:collapse;font-size:13px} td,th{border:1px solid
 <label><input type="checkbox" id="accepte" style="width:auto"> J'accepte les 6 Règles</label>
 <button onclick="creerCompte()">Créer mon compte - 7 jours gratuits</button>
 <button class="sec" onclick="show('pageConnexion')">J'ai déjà un compte - Se connecter</button>
-<button class="orange" onclick="show('pageAdminLogin')">Je suis le Propriétaire - Admin</button>
+<button class="orange" onclick="show('pageAbonner')">Voir les abonnements - S'abonner en $</button>
+<button onclick="show('pageAdminLogin')">Je suis le Propriétaire - Admin</button>
 <div id="msgIns" class="msg"></div>
+</div>
+<div id="pageAbonner" class="hidden">
+<h1>S'abonner - GèreTaBoutique</h1>
+<p style="text-align:center">Gérez votre boutique, caisse, stock et dettes. Sans papier, sans calcul.</p>
+<div class="prix"><b>MENSUEL - 5 $</b><br>1 mois d'accès complet<br>Pour tester</div>
+<div class="prix pop"><b>TRIMESTRIEL - 12 $ ⭐ Le plus choisi</b><br>3 mois d'accès complet<br>Vous économisez 3 $</div>
+<div class="prix"><b>ANNUEL - 40 $</b><br>12 mois d'accès complet<br>Vous économisez 20 $</div>
+<div class="regles"><b>Comment payer ?</b><br>1. Choisissez votre formule<br>2. Envoyez le montant à l'Admin<br>3. Envoyez votre preuve sur WhatsApp au <b>+27 68 845 6657</b><br>4. Vous recevez votre code en moins de 24h</div>
+<a href="https://wa.me/27688456657?text=Bonjour%2C%20je%20veux%20m%27abonner%20%C3%A0%20G%C3%A8reTaBoutique" target="_blank" style="text-decoration:none"><button>Je veux m'abonner sur WhatsApp</button></a>
+<button class="sec" onclick="show('pageConnexion')">J'ai déjà un code - Me connecter</button>
+<button class="sec" onclick="show('pageInscription')">Retour Inscription</button>
 </div>
 <div id="pageConnexion" class="hidden">
 <h1>Connexion</h1>
@@ -40,10 +55,12 @@ table{width:100%;border-collapse:collapse;font-size:13px} td,th{border:1px solid
 <label>Mot de passe</label><input id="loginMdp" type="password">
 <button onclick="seConnecter()">Entrer dans ma boutique</button>
 <button class="sec" onclick="show('pageInscription')">Retour Inscription</button>
+<button class="orange" onclick="show('pageAbonner')">Voir les abonnements</button>
 <div id="msgLogin" class="msg"></div>
 </div>
 <div id="pageAdminLogin" class="hidden">
 <h1>Super-Admin - Propriétaire</h1>
+<p style="text-align:center">NTAMBUE BAKAJIKABONSO Matthieu - Johannesburg</p>
 <label>Code Admin</label><input id="codeAdmin" type="password" placeholder="Code : 2027">
 <button onclick="adminLogin()">Voir toutes les boutiques</button>
 <button class="sec" onclick="show('pageInscription')">Retour</button>
@@ -59,22 +76,44 @@ table{width:100%;border-collapse:collapse;font-size:13px} td,th{border:1px solid
 <label>Dépense</label><input id="libDepense" placeholder="Ex: Transport">
 <label>Montant dépense (F)</label><input id="montantDepense" type="number">
 <button class="red" onclick="ajouterDepense()">- Enregistrer Dépense</button>
+<button class="blue" onclick="show('pageManuel')">📖 Manuel du Boutiquier - 10 chapitres</button>
+<button class="orange" onclick="show('pageAbonner')">💳 Renouveler mon abonnement - 5$ / 12$ / 40$</button>
 <h2>Dernières opérations</h2><div id="listeOps"></div>
 <button class="sec" onclick="deconnecter()">Se déconnecter</button>
 </div>
+<div id="pageManuel" class="hidden">
+<h1>Manuel du Boutiquier</h1>
+<div class="regles"><b>1. Me connecter :</b> Nom boutique + mot de passe. Si bloqué, vérifiez abonnement.<br><br><b>2. Enregistrer une vente :</b> Produit + Montant → Enregistrer Vente. Caisse augmente seule.<br><br><b>3. Enregistrer un achat / Stock :</b> Notez en Dépense ce que vous avez acheté.<br><br><b>4. Caisse et Banque :</b> Caisse = argent en main. Banque = argent à la banque.<br><br><b>5. Client qui doit :</b> Notez dans vos papiers : Nom / Montant dû / Acompte / Solde.<br><br><b>6. Fournisseur à payer :</b> Notez : Nom / Montant dû / Acompte payé / Solde.<br><br><b>7. Clôturer le mois :</b> Contactez l'Admin pour reporter le solde au mois suivant.<br><br><b>8. Contrôle de l'État :</b> Montrez vos opérations enregistrées.<br><br><b>9. Mot de passe oublié :</b> Cliquez Aide → WhatsApp Admin.<br><br><b>10. Erreur :</b> Ne pas effacer. Notez la correction avec la date.</div>
+<button class="sec" onclick="show('pageDashboard')">Retour à ma boutique</button>
+</div>
+<div id="pageAide" class="hidden">
+<h1>Aide ? - GèreTaBoutique</h1>
+<p style="text-align:center">Choisissez votre question, Meta AI vous répond tout de suite.</p>
+<button onclick="reponseAide('code')">J'ai oublié mon code</button>
+<button onclick="reponseAide('vente')">Comment enregistrer une vente ?</button>
+<button onclick="reponseAide('cloture')">Comment clôturer le mois ?</button>
+<button onclick="reponseAide('abonnement')">Mon abonnement est expiré</button>
+<div id="reponseAideBox" class="card hidden"></div>
+<a href="https://wa.me/27688456657?text=Bonjour%20Admin%2C%20j%27ai%20besoin%20d%27aide%20avec%20G%C3%A8reTaBoutique" target="_blank" style="text-decoration:none"><button class="sec">Parler à l'Admin sur WhatsApp</button></a>
+<button class="sec" onclick="retourAide()">Retour</button>
+</div>
 <div id="pageAdmin" class="hidden">
-<h1>Toutes les Boutiques</h1>
+<h1>Toutes les Boutiques - Admin</h1>
+<p style="text-align:center">Propriétaire : NTAMBUE BAKAJIKABONSO Matthieu | WhatsApp : +27 68 845 6657</p>
 <div class="card" id="statsAdmin"></div>
 <div id="listeBoutiques"></div>
 <button class="sec" onclick="deconnecter()">Quitter Admin</button>
 </div>
 <div id="pageBloque" class="hidden">
-<h1>Compte Bloqué</h1><p style="text-align:center">Ton essai est terminé.<br>Paie 4 900 F par Orange Money / M-Pesa / Wave et envoie la capture sur WhatsApp pour débloquer.</p>
-<button onclick="show('pageInscription')">Retour</button>
+<h1>Compte Bloqué</h1><p style="text-align:center">Ton essai est terminé.<br>Choisis : Mensuel 5 $ / Trimestriel 12 $ / Annuel 40 $.<br>Envoie la preuve sur WhatsApp au <b>+27 68 845 6657</b> pour débloquer.</p>
+<a href="https://wa.me/27688456657?text=Bonjour%2C%20mon%20abonnement%20est%20expir%C3%A9%2C%20je%20veux%20renouveler" target="_blank" style="text-decoration:none"><button>Payer sur WhatsApp - Renouveler</button></a>
+<button class="sec" onclick="show('pageInscription')">Retour</button>
 </div>
 </div>
+<button class="aideBtn" onclick="ouvrirAide()" title="Aide ?">?</button>
 <script>
-function show(id){['pageInscription','pageConnexion','pageAdminLogin','pageDashboard','pageAdmin','pageBloque'].forEach(x=>document.getElementById(x).classList.add('hidden'));document.getElementById(id).classList.remove('hidden');}
+let pageAvantAide='pageDashboard';
+function show(id){['pageInscription','pageConnexion','pageAdminLogin','pageDashboard','pageAdmin','pageBloque','pageAbonner','pageManuel','pageAide'].forEach(x=>document.getElementById(x).classList.add('hidden'));document.getElementById(id).classList.remove('hidden');}
 function getBoutiques(){return JSON.parse(localStorage.getItem('boutiques_GTB')||'[]')}
 function saveBoutiques(b){localStorage.setItem('boutiques_GTB',JSON.stringify(b))}
 function creerCompte(){
@@ -84,7 +123,7 @@ if(mdp.length<6){msg.textContent="Mot de passe min 6 caractères";return}
 if(mdp!==mdp2){msg.textContent="Les 2 mots de passe ne sont pas les mêmes";return}
 if(!acc){msg.textContent="Tu dois accepter les 6 Règles";return}
 let d=new Date(),exp=new Date();exp.setDate(d.getDate()+7);
-let b={id:"BTQ-"+Date.now(),nomBoutique:nb,nomPatron:np,whatsapp:wa,ville:vi,mdp:mdp,statut:"ESSAI",dateDebut:d.toISOString(),dateExpiration:exp.toISOString(),ventes:[],depenses:[]};
+let b={id:"BTQ-"+Date.now(),nomBoutique:nb,nomPatron:np,whatsapp:wa,ville:vi,mdp:mdp,statut:"ESSAI",formule:"ESSAI 7 JOURS",dateDebut:d.toISOString(),dateExpiration:exp.toISOString(),ventes:[],depenses:[]};
 let all=getBoutiques();all.push(b);saveBoutiques(all);localStorage.setItem('boutique_connectee',JSON.stringify(b));
 msg.className="ok";msg.textContent="Compte créé ! Essai jusqu'au "+exp.toLocaleDateString('fr-FR');
 setTimeout(()=>ouvrirDashboard(b),1000);
@@ -131,20 +170,29 @@ afficherAdmin();show('pageAdmin');
 }
 function afficherAdmin(){
 let all=getBoutiques();let actifs=all.filter(x=>x.statut==="PAYE").length,essai=all.filter(x=>x.statut==="ESSAI").length;
-document.getElementById('statsAdmin').innerHTML="Total boutiques: <b>"+all.length+"</b> | Payées: <b>"+actifs+"</b> | Essai: <b>"+essai+"</b>";
-let html="<table><tr><th>Boutique</th><th>Statut</th><th>Expire</th><th>Action</th></tr>";
+document.getElementById('statsAdmin').innerHTML="Total boutiques: <b>"+all.length+"</b> | Payées: <b>"+actifs+"</b> | Essai: <b>"+essai+"</b><br>Revenus estimés : Boutiques payées x formule";
+let html="<table><tr><th>Boutique</th><th>Formule / Statut</th><th>Expire</th><th>Action</th></tr>";
 all.forEach(b=>{
-html+="<tr><td>"+b.nomBoutique+"<br>"+b.nomPatron+"<br>"+b.whatsapp+"<br>"+b.ville+"</td><td>"+b.statut+"</td><td>"+new Date(b.dateExpiration).toLocaleDateString('fr-FR')+"</td><td><button onclick=\"valider('"+b.id+"',30)\">Valider 1 mois</button><button class='orange' onclick=\"valider('"+b.id+"',365)\">Valider 1 an</button><button class='red' onclick=\"bloquer('"+b.id+"')\">Bloquer</button></td></tr>";
+html+="<tr><td>"+b.nomBoutique+"<br>"+b.nomPatron+"<br>"+b.whatsapp+"<br>"+b.ville+"</td><td>"+(b.formule||"-")+"<br><b>"+b.statut+"</b></td><td>"+new Date(b.dateExpiration).toLocaleDateString('fr-FR')+"</td><td><button onclick=\"valider('"+b.id+"',30,'MENSUEL 5 $')\">Valider 1 mois - 5 $</button><button class='orange' onclick=\"valider('"+b.id+"',90,'TRIMESTRIEL 12 $')\">Valider 3 mois - 12 $</button><button onclick=\"valider('"+b.id+"',365,'ANNUEL 40 $')\">Valider 1 an - 40 $</button><button class='red' onclick=\"bloquer('"+b.id+"')\">Bloquer</button></td></tr>";
 });
 html+="</table>";document.getElementById('listeBoutiques').innerHTML=html;
 }
-function valider(id,jours){
-let all=getBoutiques().map(b=>{if(b.id===id){b.statut="PAYE";let d=new Date();d.setDate(d.getDate()+jours);b.dateExpiration=d.toISOString();}return b});
-saveBoutiques(all);afficherAdmin();alert("Paiement validé !");
+function valider(id,jours,formule){
+let all=getBoutiques().map(b=>{if(b.id===id){b.statut="PAYE";b.formule=formule||"PAYE";let d=new Date();d.setDate(d.getDate()+jours);b.dateExpiration=d.toISOString();}return b});
+saveBoutiques(all);afficherAdmin();alert("Paiement validé ! "+(formule||""));
 }
 function bloquer(id){
 let all=getBoutiques().map(b=>{if(b.id===id){b.statut="BLOQUE";}return b});
 saveBoutiques(all);afficherAdmin();
+}
+function ouvrirAide(){pageAvantAide=document.querySelector('.box > div:not(.hidden)')?.id||'pageDashboard';show('pageAide');}
+function retourAide(){show(pageAvantAide);}
+function reponseAide(type){
+let box=document.getElementById('reponseAideBox');box.classList.remove('hidden');
+if(type==='code') box.innerHTML="<b>Code oublié :</b><br>Contactez l'Admin sur WhatsApp au +27 68 845 6657 avec le nom exact de votre boutique. Ne créez pas un autre compte.";
+if(type==='vente') box.innerHTML="<b>Enregistrer une vente :</b><br>Allez dans votre boutique → Produit vendu → Montant → Enregistrer Vente. La Caisse augmente toute seule.";
+if(type==='cloture') box.innerHTML="<b>Clôturer le mois :</b><br>Contactez l'Admin pour reporter votre solde au mois suivant. Ne commencez pas un nouveau mois sans report.";
+if(type==='abonnement') box.innerHTML="<b>Abonnement expiré :</b><br>Choisissez : 5 $ / 12 $ / 40 $. Envoyez la preuve sur WhatsApp au +27 68 845 6657. L'Admin vous débloque en moins de 24h.";
 }
 function deconnecter(){localStorage.removeItem('boutique_connectee');show('pageInscription');}
 </script>
