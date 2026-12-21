@@ -1,200 +1,54 @@
 <!DOCTYPE html>
-<html lang="fr">
-<head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GèreTaBoutique - V1.2</title>
-<style>
-body{font-family:Arial;margin:0;background:#f2f2f2;padding:15px}
-.box{max-width:500px;background:#fff;margin:auto;padding:20px;border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,.1)}
-h1{color:#0a7a42;text-align:center;font-size:22px} h2{color:#0a7a42;font-size:18px}
-input,select{width:100%;padding:12px;margin-top:6px;border:1px solid #ccc;border-radius:8px;font-size:16px;box-sizing:border-box}
-button{width:100%;padding:14px;background:#0a7a42;color:#fff;border:none;border-radius:8px;font-size:16px;font-weight:bold;margin-top:12px;cursor:pointer}
-button.sec{background:#333} button.orange{background:#e67e22} button.red{background:#c0392b} button.blue{background:#2471a3}
-.card{background:#eafaf0;padding:12px;border-radius:8px;margin-top:10px}
-.regles{background:#f8f8f8;padding:12px;border-radius:8px;font-size:13px;line-height:1.6;margin-top:12px}
-.msg{color:red;text-align:center;margin-top:8px} .ok{color:green;text-align:center;margin-top:8px}
-table{width:100%;border-collapse:collapse;font-size:13px} td,th{border:1px solid #ddd;padding:6px;text-align:left}
-.hidden{display:none}
-.prix{border:2px solid #0a7a42;border-radius:10px;padding:12px;margin-top:10px;text-align:center}
-.prix.pop{background:#eafaf0;border-color:#e67e22}
-.aideBtn{position:fixed;bottom:18px;right:18px;width:60px;height:60px;border-radius:50%;background:#25D366;font-size:26px;z-index:99;box-shadow:0 3px 10px rgba(0,0,0,.3)}
-</style>
-</head>
+<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GèreTaBoutique - V1.3</title>
+<style>body{font-family:Arial;margin:0;background:#eafaf0}header{background:#0a7a42;color:#fff;padding:12px;text-align:center;position:sticky;top:0}header h1{margin:0;font-size:22px}.box{max-width:520px;margin:auto;padding:12px}button{width:100%;padding:14px;background:#0a7a42;color:#fff;border:0;border-radius:10px;font-size:16px;margin:6px 0;cursor:pointer}button.sec{background:#333}button.org{background:#ff7a00}button.gris{background:#777}input,select{width:100%;padding:12px;margin:5px 0;border:1px solid #ccc;border-radius:8px;box-sizing:border-box}.card{background:#fff;padding:12px;border-radius:12px;margin:10px 0;box-shadow:0 2px 6px #0001}table{width:100%;border-collapse:collapse;font-size:14px}th,td{border:1px solid #ddd;padding:6px;text-align:left}.top{display:flex;gap:6px}.top button{padding:8px;font-size:13px}.small{font-size:12px;color:#555}.prix{border:2px solid #0a7a42;border-radius:12px;padding:12px;margin:10px 0;text-align:center;background:#fff}.prix b{font-size:22px;color:#0a7a42}.overlay{display:none;position:fixed;inset:0;background:#fff;z-index:99;overflow:auto;padding:16px}.overlay h2{color:#0a7a42}.close{position:fixed;top:10px;right:10px;width:45px;background:#c00}</style></head>
 <body>
-<div class="box">
-<div id="pageInscription">
-<h1>GèreTaBoutique</h1><p style="text-align:center">Ta boutique dans ta poche<br><b>7 jours gratuits</b></p>
-<label>Nom boutique *</label><input id="nomBoutique" placeholder="Ex: Boutique Marie">
-<label>Ton nom - Patron *</label><input id="nomPatron" placeholder="Ex: Marie Kabila">
-<label>WhatsApp *</label><input id="whatsapp" placeholder="+243 81 000 00 00">
-<label>Ville *</label><input id="ville" placeholder="Kinshasa">
-<label>Mot de passe *</label><input id="mdp" type="password" placeholder="Min 6 caractères">
-<label>Confirme mot de passe *</label><input id="mdp2" type="password">
-<div class="regles"><b>LES 6 RÈGLES :</b><br>1. Un compte = Une boutique.<br>2. Code Patron 2027 secret.<br>3. Enregistre chaque vente le jour même.<br>4. Paie avant expiration, sinon blocage auto.<br>5. Problème ? Lis le Guide, puis WhatsApp.<br>6. Tes données t'appartiennent.</div>
-<label><input type="checkbox" id="accepte" style="width:auto"> J'accepte les 6 Règles</label>
-<button onclick="creerCompte()">Créer mon compte - 7 jours gratuits</button>
-<button class="sec" onclick="show('pageConnexion')">J'ai déjà un compte - Se connecter</button>
-<button class="orange" onclick="show('pageAbonner')">Voir les abonnements - S'abonner en $</button>
-<button onclick="show('pageAdminLogin')">Je suis le Propriétaire - Admin</button>
-<div id="msgIns" class="msg"></div>
-</div>
-<div id="pageAbonner" class="hidden">
-<h1>S'abonner - GèreTaBoutique</h1>
-<p style="text-align:center">Gérez votre boutique, caisse, stock et dettes. Sans papier, sans calcul.</p>
-<div class="prix"><b>MENSUEL - 5 $</b><br>1 mois d'accès complet<br>Pour tester</div>
-<div class="prix pop"><b>TRIMESTRIEL - 12 $ ⭐ Le plus choisi</b><br>3 mois d'accès complet<br>Vous économisez 3 $</div>
-<div class="prix"><b>ANNUEL - 40 $</b><br>12 mois d'accès complet<br>Vous économisez 20 $</div>
-<div class="regles"><b>Comment payer ?</b><br>1. Choisissez votre formule<br>2. Envoyez le montant à l'Admin<br>3. Envoyez votre preuve sur WhatsApp au <b>+27 68 845 6657</b><br>4. Vous recevez votre code en moins de 24h</div>
-<a href="https://wa.me/27688456657?text=Bonjour%2C%20je%20veux%20m%27abonner%20%C3%A0%20G%C3%A8reTaBoutique" target="_blank" style="text-decoration:none"><button>Je veux m'abonner sur WhatsApp</button></a>
-<button class="sec" onclick="show('pageConnexion')">J'ai déjà un code - Me connecter</button>
-<button class="sec" onclick="show('pageInscription')">Retour Inscription</button>
-</div>
-<div id="pageConnexion" class="hidden">
-<h1>Connexion</h1>
-<label>Nom boutique</label><input id="loginBoutique" placeholder="Nom exact de ta boutique">
-<label>Mot de passe</label><input id="loginMdp" type="password">
-<button onclick="seConnecter()">Entrer dans ma boutique</button>
-<button class="sec" onclick="show('pageInscription')">Retour Inscription</button>
-<button class="orange" onclick="show('pageAbonner')">Voir les abonnements</button>
-<div id="msgLogin" class="msg"></div>
-</div>
-<div id="pageAdminLogin" class="hidden">
-<h1>Super-Admin - Propriétaire</h1>
-<p style="text-align:center">NTAMBUE BAKAJIKABONSO Matthieu - Johannesburg</p>
-<label>Code Admin</label><input id="codeAdmin" type="password" placeholder="Code : 2027">
-<button onclick="adminLogin()">Voir toutes les boutiques</button>
-<button class="sec" onclick="show('pageInscription')">Retour</button>
-<div id="msgAdmin" class="msg"></div>
-</div>
-<div id="pageDashboard" class="hidden">
-<h1 id="titreBoutique">Ma Boutique</h1>
-<p id="infoStatut" style="text-align:center"></p>
-<div class="card"><b>Caisse du jour : <span id="caisse">0</span> F</b><br>Ventes : <span id="nbVentes">0</span> | Bénéfice : <span id="benefice">0</span> F</div>
-<label>Produit vendu</label><input id="prodVente" placeholder="Ex: Sucre 1kg">
-<label>Montant vente (F)</label><input id="montantVente" type="number" placeholder="Ex: 5000">
-<button onclick="ajouterVente()">+ Enregistrer Vente</button>
-<label>Dépense</label><input id="libDepense" placeholder="Ex: Transport">
-<label>Montant dépense (F)</label><input id="montantDepense" type="number">
-<button class="red" onclick="ajouterDepense()">- Enregistrer Dépense</button>
-<button class="blue" onclick="show('pageManuel')">📖 Manuel du Boutiquier - 10 chapitres</button>
-<button class="orange" onclick="show('pageAbonner')">💳 Renouveler mon abonnement - 5$ / 12$ / 40$</button>
-<h2>Dernières opérations</h2><div id="listeOps"></div>
-<button class="sec" onclick="deconnecter()">Se déconnecter</button>
-</div>
-<div id="pageManuel" class="hidden">
-<h1>Manuel du Boutiquier</h1>
-<div class="regles"><b>1. Me connecter :</b> Nom boutique + mot de passe. Si bloqué, vérifiez abonnement.<br><br><b>2. Enregistrer une vente :</b> Produit + Montant → Enregistrer Vente. Caisse augmente seule.<br><br><b>3. Enregistrer un achat / Stock :</b> Notez en Dépense ce que vous avez acheté.<br><br><b>4. Caisse et Banque :</b> Caisse = argent en main. Banque = argent à la banque.<br><br><b>5. Client qui doit :</b> Notez dans vos papiers : Nom / Montant dû / Acompte / Solde.<br><br><b>6. Fournisseur à payer :</b> Notez : Nom / Montant dû / Acompte payé / Solde.<br><br><b>7. Clôturer le mois :</b> Contactez l'Admin pour reporter le solde au mois suivant.<br><br><b>8. Contrôle de l'État :</b> Montrez vos opérations enregistrées.<br><br><b>9. Mot de passe oublié :</b> Cliquez Aide → WhatsApp Admin.<br><br><b>10. Erreur :</b> Ne pas effacer. Notez la correction avec la date.</div>
-<button class="sec" onclick="show('pageDashboard')">Retour à ma boutique</button>
-</div>
-<div id="pageAide" class="hidden">
-<h1>Aide ? - GèreTaBoutique</h1>
-<p style="text-align:center">Choisissez votre question, Meta AI vous répond tout de suite.</p>
-<button onclick="reponseAide('code')">J'ai oublié mon code</button>
-<button onclick="reponseAide('vente')">Comment enregistrer une vente ?</button>
-<button onclick="reponseAide('cloture')">Comment clôturer le mois ?</button>
-<button onclick="reponseAide('abonnement')">Mon abonnement est expiré</button>
-<div id="reponseAideBox" class="card hidden"></div>
-<a href="https://wa.me/27688456657?text=Bonjour%20Admin%2C%20j%27ai%20besoin%20d%27aide%20avec%20G%C3%A8reTaBoutique" target="_blank" style="text-decoration:none"><button class="sec">Parler à l'Admin sur WhatsApp</button></a>
-<button class="sec" onclick="retourAide()">Retour</button>
-</div>
-<div id="pageAdmin" class="hidden">
-<h1>Toutes les Boutiques - Admin</h1>
-<p style="text-align:center">Propriétaire : NTAMBUE BAKAJIKABONSO Matthieu | WhatsApp : +27 68 845 6657</p>
-<div class="card" id="statsAdmin"></div>
-<div id="listeBoutiques"></div>
-<button class="sec" onclick="deconnecter()">Quitter Admin</button>
-</div>
-<div id="pageBloque" class="hidden">
-<h1>Compte Bloqué</h1><p style="text-align:center">Ton essai est terminé.<br>Choisis : Mensuel 5 $ / Trimestriel 12 $ / Annuel 40 $.<br>Envoie la preuve sur WhatsApp au <b>+27 68 845 6657</b> pour débloquer.</p>
-<a href="https://wa.me/27688456657?text=Bonjour%2C%20mon%20abonnement%20est%20expir%C3%A9%2C%20je%20veux%20renouveler" target="_blank" style="text-decoration:none"><button>Payer sur WhatsApp - Renouveler</button></a>
-<button class="sec" onclick="show('pageInscription')">Retour</button>
-</div>
-</div>
-<button class="aideBtn" onclick="ouvrirAide()" title="Aide ?">?</button>
+<header><h1>🏪 GèreTaBoutique</h1><div class="small" style="color:#fff">V1.3 • Caisse • Banque • Stock • Clients • Fournisseurs • Impôts</div>
+<div class="top"><button onclick="show('abonner')" style="background:#ff7a00">💳 S'abonner</button><button onclick="show('manuel')" style="background:#007bff">📖 Manuel</button><button onclick="show('aide')" style="background:#6f42c1">❓ Aide ?</button></div></header>
+<div class="box" id="app"></div>
+
+<div id="abonner" class="overlay"><button class="close" onclick="hide('abonner')">X</button><h2>💳 S'abonner à GèreTaBoutique</h2><p>Choisis ton abonnement et envoie le paiement sur WhatsApp. Ton compte sera activé.</p>
+<div class="prix"><b>5 $ / mois</b><br>1 Boutique<br><button onclick="wa('Bonjour, je veux m abonner à 5$ / mois pour GèreTaBoutique')">S'abonner 5 $</button></div>
+<div class="prix"><b>12 $ / 3 mois</b><br>Jusqu'à 3 Boutiques<br><button onclick="wa('Bonjour, je veux m abonner à 12$ / 3 mois')">S'abonner 12 $</button></div>
+<div class="prix" style="border-color:#ff7a00"><b>40 $ / an ⭐ Le plus choisi</b><br>Boutiques illimitées<br><button style="background:#ff7a00" onclick="wa('Bonjour, je veux m abonner à 40$ / an')">S'abonner 40 $</button></div>
+<p><b>WhatsApp :</b> +27 68 845 6657<br><b>Propriétaire :</b> Matthieu MNT PRO</p></div>
+
+<div id="manuel" class="overlay"><button class="close" onclick="hide('manuel')">X</button><h2>📖 Manuel du Boutiquier</h2>
+<p><b>1. Connexion :</b> Boutiquier code 2026, Patron code 2027.<br><b>2. Créer boutique :</b> Nom + ville, puis Entrer.<br><b>3. Caisse :</b> Entrée = argent qui entre, Sortie = argent qui sort.<br><b>4. Banque :</b> Même chose pour la banque.<br><b>5. Stock :</b> Ajoute produit, quantité, prix achat, prix vente. Bénéfice calculé seul.<br><b>6. Ventes :</b> Choisis produit, quantité, total calculé seul.<br><b>7. Clients :</b> Ceux qui te doivent. Solde restant calculé seul.<br><b>8. Fournisseurs :</b> Ceux à qui tu dois.<br><b>9. Impôts :</b> Note impôt, montant, Payé ou Non payé.<br><b>10. Journal :</b> Tout mélangé par date. Bouton Exporter pour montrer au contrôle.</p>
+<p><b>Règle d'or :</b> Note chaque vente le jour même, ne mélange pas l'argent de la boutique avec l'argent de la maison.</p></div>
+
+<div id="aide" class="overlay"><button class="close" onclick="hide('aide')">X</button><h2>❓ Aide ?</h2><p>Écris ta question, on te répond :</p><input id="q" placeholder="Ex: Comment ajouter une vente ?"><button onclick="aide()">Voir la réponse</button><div id="rep" class="card"></div><hr><p><b>Tu n'as pas trouvé ?</b><br><button class="org" onclick="wa('Bonjour, j ai besoin d aide sur GèreTaBoutique : '+document.getElementById('q').value)">📱 Demander sur WhatsApp</button></p></div>
+
 <script>
-let pageAvantAide='pageDashboard';
-function show(id){['pageInscription','pageConnexion','pageAdminLogin','pageDashboard','pageAdmin','pageBloque','pageAbonner','pageManuel','pageAide'].forEach(x=>document.getElementById(x).classList.add('hidden'));document.getElementById(id).classList.remove('hidden');}
-function getBoutiques(){return JSON.parse(localStorage.getItem('boutiques_GTB')||'[]')}
-function saveBoutiques(b){localStorage.setItem('boutiques_GTB',JSON.stringify(b))}
-function creerCompte(){
-let nb=document.getElementById('nomBoutique').value.trim(),np=document.getElementById('nomPatron').value.trim(),wa=document.getElementById('whatsapp').value.trim(),vi=document.getElementById('ville').value.trim(),mdp=document.getElementById('mdp').value,mdp2=document.getElementById('mdp2').value,acc=document.getElementById('accepte').checked,msg=document.getElementById('msgIns');
-if(!nb||!np||!wa||!vi||!mdp){msg.textContent="Remplis tous les champs";return}
-if(mdp.length<6){msg.textContent="Mot de passe min 6 caractères";return}
-if(mdp!==mdp2){msg.textContent="Les 2 mots de passe ne sont pas les mêmes";return}
-if(!acc){msg.textContent="Tu dois accepter les 6 Règles";return}
-let d=new Date(),exp=new Date();exp.setDate(d.getDate()+7);
-let b={id:"BTQ-"+Date.now(),nomBoutique:nb,nomPatron:np,whatsapp:wa,ville:vi,mdp:mdp,statut:"ESSAI",formule:"ESSAI 7 JOURS",dateDebut:d.toISOString(),dateExpiration:exp.toISOString(),ventes:[],depenses:[]};
-let all=getBoutiques();all.push(b);saveBoutiques(all);localStorage.setItem('boutique_connectee',JSON.stringify(b));
-msg.className="ok";msg.textContent="Compte créé ! Essai jusqu'au "+exp.toLocaleDateString('fr-FR');
-setTimeout(()=>ouvrirDashboard(b),1000);
+let DB=JSON.parse(localStorage.getItem('gb')||'{"boutiques":[]}');
+let cur=parseInt(localStorage.getItem('gb_cur')||'-1'); let role=localStorage.getItem('gb_role')||''; let onglet='caisse'; let mois=document.createElement('input'); 
+function save(){localStorage.setItem('gb',JSON.stringify(DB));localStorage.setItem('gb_cur',cur);localStorage.setItem('gb_role',role)}
+function show(id){document.getElementById(id).style.display='block'} function hide(id){document.getElementById(id).style.display='none'}
+function wa(t){window.open('https://wa.me/27688456657?text='+encodeURIComponent(t),'_blank')}
+function aide(){let q=document.getElementById('q').value.toLowerCase();let r='Écris ta question sur WhatsApp, on te répond vite : +27 68 845 6657'; if(q.includes('vente'))r='Pour une vente : Va dans Ventes > Choisis le produit > Quantité > Ajouter. Le stock diminue tout seul.'; if(q.includes('client'))r='Pour un client qui doit : Va dans Clients > Nom + Montant dû + Acompte > Ajouter. Le solde restant se calcule seul.'; if(q.includes('stock'))r='Pour le stock : Va dans Stock > Produit + Quantité + Prix achat + Prix vente > Ajouter.'; if(q.includes('caisse'))r='Pour la caisse : Va dans Caisse > Libellé + Entrée ou Sortie > Ajouter.'; if(q.includes('clotur')||q.includes('mois'))r='Pour clôturer : Seul le Patron (2027) voit le bouton Clôturer. Il reporte le solde au mois suivant.'; document.getElementById('rep').innerHTML=r}
+function render(){
+let a=document.getElementById('app');
+if(cur<0){a.innerHTML=`<div class="card"><h2>Bienvenue 👋</h2><p><b>Propriétaire :</b> Matthieu MNT PRO<br><b>WhatsApp :</b> +27 68 845 6657</p><input id="code" placeholder="Code : Boutiquier 2026 / Patron 2027" inputmode="numeric"><button onclick="login()">Entrer</button><hr><h3>Mes Boutiques</h3>${DB.boutiques.map((b,i)=>`<div class="card">${b.nom} - ${b.ville} <button onclick="entrer(${i})">Entrer</button></div>`).join('')||'<p>Aucune boutique. Crée-en une.</p>'}<hr><h3>Créer une Boutique</h3><input id="nb" placeholder="Nom de la boutique"><input id="vb" placeholder="Ville"><button class="org" onclick="creerB()">+ Créer Boutique</button></div>`;return}
+let B=DB.boutiques[cur]; if(!B.mois)B.mois='2026-12';
+let tabs=['caisse','banque','stock','ventes','clients','fournisseurs','impots','journal'];
+a.innerHTML=`<button class="gris" onclick="cur=-1;save();render()">⬅ Toutes les boutiques</button><h2>${B.nom} - ${B.ville}</h2><p class="small">Rôle : ${role} | Mois : <input type="month" value="${B.mois}" onchange="DB.boutiques[cur].mois=this.value;save();render()" style="width:150px"></p>
+<div class="top">${tabs.map(t=>`<button style="background:${onglet==t?'#0a7a42':'#999'}" onclick="onglet='${t}';render()">${t}</button>`).join('')}</div>
+<div id="zone"></div>`;
+let z=document.getElementById('zone');
+if(onglet=='caisse'||onglet=='banque'){let k=onglet; let list=(B[k]||[]).filter(x=>x.mois==B.mois); let totE=list.reduce((s,x)=>s+(+x.entree||0),0), totS=list.reduce((s,x)=>s+(+x.sortie||0),0);
+z.innerHTML=`<div class="card"><b>Solde début ${role=='patron'?`<input id="sd" value="${B['sd_'+k]||0}" onchange="B['sd_'+k]=+this.value;save();render()" style="width:100px">`:'(caché)'}</b><br>Entrées: ${totE} | Sorties: ${totS} | <b>Solde: ${(B['sd_'+k]||0)+totE-totS}</b></div><div class="card"><input id="d" type="date"><input id="l" placeholder="Libellé"><input id="e" type="number" placeholder="Entrée"><input id="s" type="number" placeholder="Sortie"><button onclick="addOp('${k}')">Ajouter</button>${role=='patron'?`<button class="org" onclick="cloturer('${k}')">Clôturer → Mois suivant</button>`:''}</div><table><tr><th>Date</th><th>Libellé</th><th>Entrée</th><th>Sortie</th><th></th></tr>${list.map((x,i)=>`<tr><td>${x.date}</td><td>${x.lib}</td><td>${x.entree}</td><td>${x.sortie}</td><td><button onclick="delOp('${k}',${B[k].indexOf(x)})">X</button></td></tr>`).join('')}</table>`}
+if(onglet=='stock'){z.innerHTML=`<div class="card"><input id="p" placeholder="Produit"><input id="qte" type="number" placeholder="Quantité"><input id="pa" type="number" placeholder="Prix achat"><input id="pv" type="number" placeholder="Prix vente"><button onclick="addStock()">Ajouter Stock</button></div><table><tr><th>Produit</th><th>Qté</th><th>Achat</th><th>Vente</th><th>Bénéfice</th><th></th></tr>${(B.stock||[]).map((x,i)=>`<tr><td>${x.p}</td><td>${x.qte} ${x.qte<5?'⚠️ Bas':''}</td><td>${x.pa}</td><td>${x.pv}</td><td>${x.pv-x.pa}</td><td><button onclick="B.stock.splice(${i},1);save();render()">X</button></td></tr>`).join('')}</table>`}
+if(onglet=='ventes'){z.innerHTML=`<div class="card"><select id="vp">${(B.stock||[]).map(x=>`<option>${x.p}</option>`).join('')}</select><input id="vq" type="number" placeholder="Quantité" value="1"><input id="vpr" type="number" placeholder="Prix"><button onclick="addVente()">Ajouter Vente</button></div><table><tr><th>Produit</th><th>Qté</th><th>Prix</th><th>Total</th></tr>${(B.ventes||[]).filter(x=>x.mois==B.mois).map(x=>`<tr><td>${x.p}</td><td>${x.q}</td><td>${x.pr}</td><td>${x.q*x.pr}</td></tr>`).join('')}</table><b>Total ventes mois : ${(B.ventes||[]).filter(x=>x.mois==B.mois).reduce((s,x)=>s+x.q*x.pr,0)}</b>`}
+if(onglet=='clients'||onglet=='fournisseurs'){let k=onglet; z.innerHTML=`<div class="card"><input id="n" placeholder="Nom"><input id="nat" placeholder="Nature"><input id="md" type="number" placeholder="Montant dû"><input id="ac" type="number" placeholder="Acompte"><button onclick="addDette('${k}')">Ajouter</button></div><table><tr><th>Nom</th><th>Nature</th><th>Dû</th><th>Acompte</th><th>Reste</th><th></th></tr>${(B[k]||[]).map((x,i)=>`<tr><td>${x.n}</td><td>${x.nat}</td><td>${x.md}</td><td>${x.ac}</td><td><b>${x.md-x.ac}</b> ${x.md-x.ac>0?'⚠️':''}</td><td><button onclick="B.${k}.splice(${i},1);save();render()">X</button></td></tr>`).join('')}</table>`}
+if(onglet=='impots'){z.innerHTML=`<div class="card"><input id="il" placeholder="Libellé impôt"><input id="im" type="number" placeholder="Montant"><select id="ist"><option>Non payé</option><option>Payé</option></select><button onclick="B.impots=B.impots||[];B.impots.push({l:il.value,m:+im.value,st:ist.value,mois:B.mois});save();render()">Ajouter</button></div><table>${(B.impots||[]).filter(x=>x.mois==B.mois).map((x,i)=>`<tr><td>${x.l}</td><td>${x.m}</td><td>${x.st}</td></tr>`).join('')}</table>`}
+if(onglet=='journal'){let all=[];['caisse','banque'].forEach(k=>(B[k]||[]).filter(x=>x.mois==B.mois).forEach(x=>all.push({d:x.date,l:x.lib,e:x.entree,s:x.sortie}))); all.sort((a,b)=>a.d.localeCompare(b.d)); z.innerHTML=`<button onclick="alert('Journal exporté : copie l écran pour le contrôle')">📤 Exporter Journal</button><table><tr><th>Date</th><th>Libellé</th><th>Entrée</th><th>Sortie</th></tr>${all.map(x=>`<tr><td>${x.d}</td><td>${x.l}</td><td>${x.e}</td><td>${x.s}</td></tr>`).join('')}</table>`}
 }
-function seConnecter(){
-let nb=document.getElementById('loginBoutique').value.trim(),mdp=document.getElementById('loginMdp').value,msg=document.getElementById('msgLogin');
-let b=getBoutiques().find(x=>x.nomBoutique.toLowerCase()===nb.toLowerCase() && x.mdp===mdp);
-if(!b){msg.textContent="Boutique ou mot de passe faux";return}
-if(new Date()>new Date(b.dateExpiration) && b.statut!=="PAYE"){show('pageBloque');return}
-localStorage.setItem('boutique_connectee',JSON.stringify(b));ouvrirDashboard(b);
-}
-function ouvrirDashboard(b){
-document.getElementById('titreBoutique').textContent=b.nomBoutique+" - "+b.ville;
-document.getElementById('infoStatut').innerHTML="Statut: <b>"+b.statut+"</b> | Expire le: <b>"+new Date(b.dateExpiration).toLocaleDateString('fr-FR')+"</b> | Patron: "+b.nomPatron;
-afficherOps(b);show('pageDashboard');
-}
-function getActuelle(){let b=JSON.parse(localStorage.getItem('boutique_connectee')||'null');let all=getBoutiques();return all.find(x=>x.id===b.id)}
-function afficherOps(b){
-let caisse=b.ventes.reduce((s,v)=>s+v.montant,0)-b.depenses.reduce((s,v)=>s+v.montant,0);
-document.getElementById('caisse').textContent=caisse;
-document.getElementById('nbVentes').textContent=b.ventes.length;
-document.getElementById('benefice').textContent=caisse;
-let html="";[...b.ventes.map(v=>"✅ Vente: "+v.produit+" - "+v.montant+" F"),...b.depenses.map(v=>"❌ Dépense: "+v.lib+" - "+v.montant+" F")].slice(-10).reverse().forEach(x=>html+="<div class='card'>"+x+"</div>");
-document.getElementById('listeOps').innerHTML=html||"Aucune opération pour le moment.";
-}
-function ajouterVente(){
-let b=getActuelle();let p=document.getElementById('prodVente').value.trim(),m=parseInt(document.getElementById('montantVente').value);
-if(!p||!m)return alert("Remplis produit + montant");
-b.ventes.push({produit:p,montant:m,date:new Date().toISOString()});
-let all=getBoutiques().map(x=>x.id===b.id?b:x);saveBoutiques(all);localStorage.setItem('boutique_connectee',JSON.stringify(b));afficherOps(b);
-document.getElementById('prodVente').value="";document.getElementById('montantVente').value="";
-}
-function ajouterDepense(){
-let b=getActuelle();let l=document.getElementById('libDepense').value.trim(),m=parseInt(document.getElementById('montantDepense').value);
-if(!l||!m)return alert("Remplis dépense + montant");
-b.depenses.push({lib:l,montant:m,date:new Date().toISOString()});
-let all=getBoutiques().map(x=>x.id===b.id?b:x);saveBoutiques(all);localStorage.setItem('boutique_connectee',JSON.stringify(b));afficherOps(b);
-document.getElementById('libDepense').value="";document.getElementById('montantDepense').value="";
-}
-function adminLogin(){
-let c=document.getElementById('codeAdmin').value;
-if(c!=="2027"){document.getElementById('msgAdmin').textContent="Code faux";return}
-afficherAdmin();show('pageAdmin');
-}
-function afficherAdmin(){
-let all=getBoutiques();let actifs=all.filter(x=>x.statut==="PAYE").length,essai=all.filter(x=>x.statut==="ESSAI").length;
-document.getElementById('statsAdmin').innerHTML="Total boutiques: <b>"+all.length+"</b> | Payées: <b>"+actifs+"</b> | Essai: <b>"+essai+"</b><br>Revenus estimés : Boutiques payées x formule";
-let html="<table><tr><th>Boutique</th><th>Formule / Statut</th><th>Expire</th><th>Action</th></tr>";
-all.forEach(b=>{
-html+="<tr><td>"+b.nomBoutique+"<br>"+b.nomPatron+"<br>"+b.whatsapp+"<br>"+b.ville+"</td><td>"+(b.formule||"-")+"<br><b>"+b.statut+"</b></td><td>"+new Date(b.dateExpiration).toLocaleDateString('fr-FR')+"</td><td><button onclick=\"valider('"+b.id+"',30,'MENSUEL 5 $')\">Valider 1 mois - 5 $</button><button class='orange' onclick=\"valider('"+b.id+"',90,'TRIMESTRIEL 12 $')\">Valider 3 mois - 12 $</button><button onclick=\"valider('"+b.id+"',365,'ANNUEL 40 $')\">Valider 1 an - 40 $</button><button class='red' onclick=\"bloquer('"+b.id+"')\">Bloquer</button></td></tr>";
-});
-html+="</table>";document.getElementById('listeBoutiques').innerHTML=html;
-}
-function valider(id,jours,formule){
-let all=getBoutiques().map(b=>{if(b.id===id){b.statut="PAYE";b.formule=formule||"PAYE";let d=new Date();d.setDate(d.getDate()+jours);b.dateExpiration=d.toISOString();}return b});
-saveBoutiques(all);afficherAdmin();alert("Paiement validé ! "+(formule||""));
-}
-function bloquer(id){
-let all=getBoutiques().map(b=>{if(b.id===id){b.statut="BLOQUE";}return b});
-saveBoutiques(all);afficherAdmin();
-}
-function ouvrirAide(){pageAvantAide=document.querySelector('.box > div:not(.hidden)')?.id||'pageDashboard';show('pageAide');}
-function retourAide(){show(pageAvantAide);}
-function reponseAide(type){
-let box=document.getElementById('reponseAideBox');box.classList.remove('hidden');
-if(type==='code') box.innerHTML="<b>Code oublié :</b><br>Contactez l'Admin sur WhatsApp au +27 68 845 6657 avec le nom exact de votre boutique. Ne créez pas un autre compte.";
-if(type==='vente') box.innerHTML="<b>Enregistrer une vente :</b><br>Allez dans votre boutique → Produit vendu → Montant → Enregistrer Vente. La Caisse augmente toute seule.";
-if(type==='cloture') box.innerHTML="<b>Clôturer le mois :</b><br>Contactez l'Admin pour reporter votre solde au mois suivant. Ne commencez pas un nouveau mois sans report.";
-if(type==='abonnement') box.innerHTML="<b>Abonnement expiré :</b><br>Choisissez : 5 $ / 12 $ / 40 $. Envoyez la preuve sur WhatsApp au +27 68 845 6657. L'Admin vous débloque en moins de 24h.";
-}
-function deconnecter(){localStorage.removeItem('boutique_connectee');show('pageInscription');}
-</script>
-</body>
-</html>
+function login(){let c=document.getElementById('code').value; if(c=='2026'){role='boutiquier';save();render()} else if(c=='2027'){role='patron';save();render()} else alert('Code faux : 2026 boutiquier, 2027 patron')}
+function entrer(i){cur=i;save();render()} function creerB(){let n=document.getElementById('nb').value,v=document.getElementById('vb').value; if(!n)return alert('Nom ?'); DB.boutiques.push({nom:n,ville:v,mois:'2026-12',caisse:[],banque:[],stock:[],ventes:[],clients:[],fournisseurs:[],impots:[]}); save();render()}
+function addOp(k){B=DB.boutiques[cur]; B[k]=B[k]||[]; B[k].push({date:d.value||new Date().toISOString().slice(0,10),lib:l.value,entree:+e.value||0,sortie:+s.value||0,mois:B.mois}); save();render()}
+function delOp(k,i){DB.boutiques[cur][k].splice(i,1);save();render()}
+function addStock(){B=DB.boutiques[cur]; B.stock=B.stock||[]; B.stock.push({p:p.value,qte:+qte.value||0,pa:+pa.value||0,pv:+pv.value||0});save();render()}
+function addVente(){B=DB.boutiques[cur]; B.ventes=B.ventes||[]; let st=B.stock.find(x=>x.p==vp.value); B.ventes.push({p:vp.value,q:+vq.value||1,pr:+vpr.value||(st?st.pv:0),mois:B.mois}); if(st)st.qte-=+vq.value||1; save();render()}
+function addDette(k){B=DB.boutiques[cur]; B[k]=B[k]||[]; B[k].push({n:n.value,nat:nat.value,md:+md.value||0,ac:+ac.value||0});save();render()}
+function cloturer(k){let B=DB.boutiques[cur]; let list=(B[k]||[]).filter(x=>x.mois==B.mois); let solde=(B['sd_'+k]||0)+list.reduce((s,x)=>s+(+x.entree||0)-(+x.sortie||0),0); let y=+B.mois.slice(0,4), m=+B.mois.slice(5,7); m++; if(m>12){m=1;y++} B.mois=y+'-'+String(m).padStart(2,'0'); B['sd_'+k]=solde; save();render(); alert('Clôturé. Solde reporté : '+solde)}
+render();
+</script></body></html>
